@@ -2,7 +2,7 @@
 
 XTAK is an ATAK 5.5-based Android tactical mapping implementation focused on decentralized, distributed, and resilient field operations.
 
-This repository contains the public source release for XTAK and links to the corresponding release APK.
+This repository contains public XTAK Core source packages, compiled APKs, and companion plugin downloads. Core and plugin versions are tracked separately.
 
 ## Current Public Release
 
@@ -11,6 +11,8 @@ This repository contains the public source release for XTAK and links to the cor
 - Release APK: [XTAK-5.5.1.8-c1-civ-release.apk](https://github.com/5lyf0x/XTAK/releases/tag/v5.5.1.8)
 - Public source package: [XTAK-5.5-public-release-source.zip](./XTAK-5.5-public-release-source.zip)
 - Release tag: [v5.5.1.8](https://github.com/5lyf0x/XTAK/releases/tag/v5.5.1.8)
+
+> **Development update (December 2026):** The public Core APK and corresponding source archive above remain the existing September release. Subsequent Core patches and companion plugin development are described below. These changes are not all included in the currently published APK. A matching, audited Core source archive and newly verified signed APK must be published together before the public download version is advanced.
 
 ## About XTAK
 
@@ -27,13 +29,74 @@ The project direction includes:
 
 XTAK is intended for experimentation, development, interoperability testing, and legitimate operational use by authorized users.
 
+## Recent Development
+
+The following work has been developed since the original public XTAK 5.5.1.8 release. Source-level implementations and proposed compatibility targets should not be confused with verified functionality in the current public binary.
+
+### XTAK Core — Native Token Mesh Integration
+
+The C1 MeshHost patch series extends the existing native XTAK interface and provides a controlled host bridge for compatible, same-signer Mesh plugins.
+
+- Scoped native chat routes, durable outgoing-message identity, and outgoing status projection.
+- Native messaging states for Pending, Sent, Delivered, Read, and Failed where supported by the provider.
+- Android Keystore-backed recovery of submitted drafts, bound to the original conversation route.
+- An additive host broker API for compatible Mesh Sync and Mesh Chat providers, including attachment request routing and controlled legacy draft recovery.
+- Explicit provider capability negotiation and strict validation of supported attachment requests.
+- Reduced duplicate success notifications when messages are queued; failure and uncertain-outcome warnings retained.
+
+The latest documented Core patch candidate is **C1 MeshHost r2c6**, retaining application version 5.5.1.8-c1. Its source checks do not establish a successfully built public APK. The full Android build, signing, plugin ABI gates, and device compatibility must be verified on the build workstation. Core does not itself implement the separate Mesh network transport or the complete attachment-transfer engine.
+
+### Location Input Manager and GNSS
+
+Separate Core development patches introduce a Location Input Manager for supported location sources.
+
+- Explicit source selection and effective-location visibility.
+- Internal GNSS, supported external or wearable GNSS sources, network-derived location (NETD), and manual location.
+- Default single-source arbitration with hysteresis; an optional experimental All-Source Fusion mode.
+- Accuracy, freshness, reliability weighting and outlier rejection in the experimental fusion mode; manual location remains a separate override.
+- Optional Android Full GNSS Tracking on supported API levels.
+- Satellite use/visibility counts, per-constellation telemetry and available raw carrier-frequency diagnostics.
+
+Android and receiver capabilities determine available measurements. The platform GNSS provider remains responsible for its position solution; these changes do not introduce a new raw-GNSS position solver. These patches require verification in the matching Core build before being described as included in a public APK.
+
+### XTAK Mesh Sync — Token Mesh v6
+
+The companion Mesh Sync plugin is the shared provider for decentralized synchronization with compatible XTAK, TAK Map, TAK Rig and XTAK VEIL peers, subject to each application's supported object types.
+
+Recent development includes:
+
+- Paginated object inventories, scoped synchronization and progress-aware connection handling.
+- Supported ordinary FILE payloads up to 512 MiB.
+- Position Location Information (PLI), supported geographic objects and independent Mesh memberships.
+- Read-only Weather Mesh recognition and publication restrictions.
+- Chat eligibility policy: signed text for up to 30 days and supported Chat attachments for up to 14 days, subject to membership boundaries.
+- Separation of network synchronization eligibility from local history and completed local files.
+
+Latest documented source candidate: **D5.24**. Full physical relay cleanup, sender-side join filtering, live Android verification and cross-app conformance remain outstanding. Older clients may require new Mesh enrollment.
+
+### XTAK Mesh Chat
+
+The companion Mesh Chat plugin uses the shared Mesh Sync provider rather than running an independent Mesh transport engine.
+
+- Group and private conversations with signed records, contact verification and read receipts.
+- Durable outgoing messages, local conversation history and provider reconnect handling.
+- Separate, negotiated Chat attachment profile supporting files up to 2 GiB with streaming, verification and transfer progress.
+- Read-only Weather Meshes excluded from conversation and publication selection.
+- Distinct group and private conversation icons.
+
+Latest documented source candidate: **v0.2.19**, with compatible Mesh Sync provider and Core host API required. The 2 GiB Chat attachment profile is distinct from ordinary v6 FILE support and requires compatible peers. Full SDK compilation, deployed-network transfer limits and runtime interoperability are not certified by the source checks.
+
+### Companion Applications
+
+The wider XTAK ecosystem includes [TAK Map](https://github.com/5lyf0x/tak-map), [TAK Rig](https://github.com/5lyf0x/TAK-Rig), and the [XTAK Offline Map Downloader](https://github.com/5lyf0x/XTAK-Map-Downloader). Each has its own release and compatibility requirements. Features in those applications are not automatically XTAK Core features.
+
 ## Downloads
 
 The recommended way to obtain the compiled application is from the GitHub **Releases** page:
 
 [Download XTAK releases](https://github.com/5lyf0x/XTAK/releases)
 
-The current release APK is:
+The currently published Core release APK is:
 
 `XTAK-5.5.1.8-c1-civ-release.apk`
 
@@ -59,7 +122,7 @@ XTAK includes several companion plugins that extend the base application with ad
 
 ### XTAK VISION
 
-[XTAK VISION R2-i06.apk](./XTAK%20VISION%20R2-i06.apk)
+[XTAK VISION R2-i16-release.apk](./XTAK%20VISION%20R2-i16-release.apk)
 
 XTAK VISION is a camera and augmented-reality plugin for displaying nearby TAK objects in the live camera view. It is designed to provide a tactical heads-up view with projected object positions, bearing/distance information, native item details, observation and media capture features, and source-aware highlighting for supported sensor tracks.
 
@@ -71,9 +134,9 @@ XTAK ADS-B brings aircraft tracking data into XTAK. It is intended to receive an
 
 ### XTAK Voice
 
-[XTAK-Voice-0.1.0-r6-civRelease.apk](./XTAK-Voice-0.1.0-r6-civRelease.apk)
+[XTAK-Voice-0.1.0-r1.6.3.4.apk](./XTAK-Voice-0.1.0-r1.6.3.4.apk)
 
-XTAK Voice adds voice-communications capability to XTAK. It is primarily geared toward Token Mesh transport for decentralized and resilient field voice communications, while also supporting—and continuing to expand—compatibility with TAK Voice workflows. Development is ongoing around transport, audio handling, controls, and interoperability.
+XTAK Voice adds voice-communications capability to XTAK. It is primarily geared toward Token Mesh transport for decentralized and resilient field voice communications, while also supporting—and continuing to expand—compatibility with TAK Voice workflows. Development is ongoing around transport, audio handling, controls, and interoperability. The repository's newer Voice APK was uploaded for VEIL beta testing; compatibility depends on matching host and peer versions.
 
 ### XTAK WRAITH
 
@@ -93,7 +156,7 @@ A typical development environment requires:
 - appropriate local Android SDK configuration
 - signing configuration for release builds
 
-Release signing material is intentionally **not** included in the public source package. Developers building their own APK should configure their own signing credentials locally.
+Release signing material is intentionally **not** included in the public source package. Developers building their own APK should configure their own signing credentials locally. Public source exports should preserve applicable licenses, notices, required build inputs and source modifications, while excluding private signing credentials, workstation-specific configuration, private patch backups, logs and generated caches.
 
 ## Installation
 
@@ -111,7 +174,7 @@ For an upgrade over an already installed compatible build:
 adb install -r XTAK-5.5.1.8-c1-civ-release.apk
 ```
 
-Android signing compatibility still applies. If an installed build was signed with a different certificate, Android may require that build to be uninstalled before installing another signing lineage.
+Android signing compatibility still applies. In-place upgrades require a compatible signing identity; preserve the existing signing lineage and back up important application data. A signing mismatch is not a reason to uninstall an existing installation without first considering data loss and plugin compatibility.
 
 ## Project Status
 
