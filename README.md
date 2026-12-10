@@ -156,21 +156,105 @@ XTAK WRAITH is a wireless Remote ID detection and tracking plugin for unmanned a
 
 ### XTAK VEIL
 
-[**XTAK-VEIL-Plugin-0.3.0-r6-release.apk**](./XTAK-VEIL-Plugin-0.3.0-r6-release.apk)
+[**Download XTAK VEIL Android Plugin — 0.3.0-r6**](./XTAK-VEIL-Plugin-0.3.0-r6-release.apk)
 
-The XTAK VEIL plugin connects XTAK directly to compatible XTAK VEIL radio and sensor nodes, bringing live receiver observations, node monitoring, and authorized receiver controls into the Android mapping environment.
+[**Download the XTAK VEIL node software and view its GitHub repository**](https://github.com/5lyf0x/XTAK-VEIL)
 
-- **Node discovery and connectivity:** Discover and save nodes by persistent Node ID, connect manually, and retain LAN and ZeroTier management endpoints. The most recently successful route is preferred, with other known routes available as fallbacks.
-- **Live situational awareness:** Display supported ADS-B aircraft, AIS vessels, APRS stations, and Remote ID observations as native XTAK map items. Deterministic identifiers help avoid duplicate plugin and raw-CoT tracks. Civil CoT symbols, structured sensor metadata, and node-authoritative live/stale/expiry states are supported.
-- **Node management:** Authenticated node health, antenna band assignment, receiver services, listening presets, service groups, and favorites.
-- **Received messages:** Threaded message browsing, structured text, weather and activity views, APRS weather information, and Go to Map for supported observations.
-- **Spectrum analyzer:** A full-screen FFT and waterfall workspace with configurable analyzer controls, detected peaks, signal selection and supported audio monitoring. Spectrum data and SDR operation remain node-owned.
-- **Direct audio monitoring:** Listen to supported running analog or P25 presets exposed by the node, with local playback independent of preset start/stop controls.
-- **RF-to-Mesh audio bridge:** Control and monitor the node's advertised receive-audio forwarding capability for compatible voice clients. Direct monitoring and bridging are independent; the node owns audio encoding and transport.
+XTAK VEIL is a standalone, Raspberry Pi-based software-defined radio (SDR) sensor and radio-monitoring platform. It combines aviation and maritime awareness, radio reception, environmental information, spectrum analysis, offline mapping, and networked sensor services in one independently operated node.
 
-**Current plugin:** 0.3.0-r6 (versionCode 26). Targets XTAK / ATAK-CIV 5.5.1.8 with compatible VEIL API 1.x and Event Schema 1; the package's primary node target is VEIL v0.4.0-r46. Features depend on the connected node's advertised capabilities, configured receivers, and compatible voice clients.
+VEIL can operate entirely through its own browser-based WebUI or integrate with XTAK, TAK Map, TAK Rig, and compatible XTAK Voice clients. A centralized TAK Server is not required for direct node connectivity. The Android plugin is the XTAK interface to a VEIL node; it is not the node software itself.
 
-R3-r6 improves LAN/ZeroTier route selection and preserves node-controlled Live SA freshness. The plugin does not require a centralized TAK Server for direct node connectivity. It is receive-only for radio observations and messages; it provides no radio message compose, reply, or transmit path. This Android APK is separate from the VEIL node/server software. Compatibility with newer node firmware and all device-side functions remains subject to testing.
+#### VEIL receiver and decoder services
+
+The following catalog covers the VEIL node's public beta capabilities and subsequent development through v0.4.0-r94. Not every service is included in the older public beta or exposed by the R3-r6 Android plugin.
+
+| Service | Function |
+| --- | --- |
+| ADS-B / ADS-R / TIS-B | Receive and display aircraft position, identity, altitude, speed, and available aviation metadata, including supported rebroadcast and traffic-information source classifications. |
+| AIS | Receive maritime vessel position, identification, movement, and supported search-and-rescue observations. |
+| APRS | Decode supported amateur-radio position reports, messages, station telemetry and weather observations, with station and device metadata enrichment. |
+| ACARS | Receive and decode supported VHF aircraft communications and message records. |
+| VDL2 | Receive and decode supported VHF Digital Link Mode 2 aviation data. |
+| Remote ID | Receive supported Bluetooth and Wi-Fi drone identification broadcasts using a compatible receiver path. |
+| Analog RX | Receive AM, FM, NFM and supported mono WFM audio through configurable listening presets, with gain, bandwidth and squelch controls. |
+| Analog Scan | Scan configured frequency lists or compatible channel groups, with activity detection, hold/skip controls, and audio monitoring. |
+| P25 / OP25 | Monitor supported unencrypted conventional and trunked P25 digital voice services, including sequential group scanning where supported. |
+| Weather Satellite | Experimental direct reception and decoding of Meteor-M LRPT weather-satellite imagery using SatDump, with offline orbital predictions and scheduled or manual reception. |
+| FIS-B | Receive supported 978 MHz UAT Flight Information Service-B products through the compatible dump978/FIS-B decoder chain, cache decoded weather information, and display available reports and geographic overlays. |
+
+Managed receive-only channel catalogs include FRS (22 channels), GMRS (30), CB (40), MURS (5), and NOAA Weather (7), plus curated aviation, marine, rail, and national interoperability listening presets. Users can create their own presets, groups, favorites and scan lists.
+
+#### VEIL node features
+
+**Radio and antenna management**
+
+- Interactive spectrum analyzer with FFT, waterfall, detected peaks, frequency identification, signal selection and listening.
+- Single-antenna operation or supported four-port HMC7992 SP4T antenna switching, automatic service-to-band routing, and manual port selection.
+- Managed receiver activation and handoff, service health and live reception statistics, tuner diagnostics, automatic recovery safeguards and bounded diagnostic WAV/IQ captures.
+- Native and legacy analog/APRS receiver options, configurable gain, frequency correction and supported activity detection.
+- SDR ownership is coordinated by the node; multiple primary receiver workloads are not automatically simultaneous on a single SDR. Independent Remote ID reception depends on the configured hardware.
+
+**Audio and communications**
+
+- Live audio monitoring from supported analog, scan and clear P25 services through compatible browser and Bluetooth audio paths.
+- RF-to-Mesh receive-audio forwarding for compatible XTAK Voice clients, with node-managed audio encoding and distribution.
+- Direct listening and receive-audio forwarding are separate controls.
+- Receive-only operation: VEIL is not a general-purpose RF transmitter and does not decrypt encrypted voice.
+
+**Live situational awareness and offline mapping**
+
+- Standalone geographic map with supported aircraft, vessel, APRS and Remote ID observations, source filters, object details, search, measurement and available receiver coverage overlays.
+- Live/stale/expiry management, structured observation metadata, local reference databases and supported aircraft, APRS and maritime identity enrichment.
+- Cursor-on-Target (CoT) output to compatible TAK clients over configured network interfaces, including supported LAN and ZeroTier paths.
+- Online basemaps, authorized custom XML map sources and node-hosted raster MBTiles with local download/import, persistent download checkpoints and retry support.
+- Direct read-only USB offline map access using compatible packages prepared with the [XTAK Offline Map Downloader](https://github.com/5lyf0x/XTAK-Map-Downloader).
+- USB GNSS location in newer builds, with Automatic (GPS preferred, manual fallback), GPS Only and Manual Only modes.
+
+**Weather and environmental information**
+
+- APRS weather station observations and managed NOAA Weather radio listening presets.
+- Meteor-M satellite pass predictions from cached TLEs, scheduled capture, reception statistics, local imagery retention and offline orbital data workflows.
+- FIS-B national and regional NEXRAD radar, lightning, METAR, winds and temperatures aloft, cloud tops, and supported severe-weather advisory and NOTAM/TFR products.
+- Local weather-product caching, reception/expiration tracking, independently configurable map overlays, station reference data, transmitter reference information and raw/readable report inspection.
+- Dedicated managed FIS-B Weather Token Mesh in newer builds, publishing supported weather POINT/AREA objects to compatible peers with configurable overlays, pause and transmission-rate controls.
+
+FIS-B and satellite products depend on actual RF reception, compatible decoder setup and available station/geometry data. Missing radar data does not imply clear weather. These experimental weather tools are not certified for aviation navigation or safety decisions.
+
+**Token Mesh and distributed operation**
+
+- Independent node discovery, direct authenticated API access, normalized WebSocket event streams and reconnect/resynchronization support.
+- PLI reception through compatible Token Mesh memberships.
+- A managed read-only FIS-B Weather Mesh using the newer v6 transport: VEIL publishes its weather objects, does not ingest or transmit PLI on that weather Mesh, and does not accept peer Chat, general geographic objects or FILE payloads there.
+- No claim of full bidirectional Token Mesh v6 conformance for VEIL. The weather publisher is intentionally distinct from a general Mesh Sync peer.
+
+**Messages, network and field administration**
+
+- Browser-based service and configuration workspace with message filtering, conversation history, protected messages, retention settings and backup/restore.
+- Receiver service groups, favorites, presets and import/export workflows.
+- Network and Wi-Fi management, provisioning mode, interface-specific management and sensor-output policies, and supported ZeroTier connectivity.
+- Authenticated node sessions, persistent node identity, health and service monitoring, CPU temperature, throttling, memory/storage status and receiver diagnostics.
+- Configuration snapshots, recovery actions, authenticated maintenance terminal, and online/offline dependency installation workflows for supported Raspberry Pi OS aarch64 systems.
+- Internet/local NTP, newer USB GNSS UTC fallback and supported RF RDS time synchronization; ordinary GPS clock synchronization is not precision RF timing.
+
+#### XTAK Android plugin features
+
+The published Android plugin provides a native interface to compatible VEIL node capabilities:
+
+- Node discovery, manual connections, saved Node IDs, LAN/ZeroTier endpoint selection and connection fallback.
+- Supported live ADS-B, AIS, APRS and Remote ID objects displayed as native XTAK map items, with deterministic identity and node-controlled freshness.
+- Authenticated node health, antenna band assignment, receiver service controls, listening presets, groups and favorites.
+- Received-message browsing, threaded history, weather and activity views, APRS weather details and Go to Map where supported.
+- Full-screen spectrum FFT/waterfall, analyzer settings, detected peaks, signal selection and supported audio monitoring.
+- Direct monitoring of supported analog and P25 presets and control of the node's advertised RF-to-Mesh receive-audio bridge.
+
+**Current Android plugin:** 0.3.0-r6 (versionCode 26), targeting XTAK / ATAK-CIV 5.5.1.8 and compatible VEIL API 1.x / Event Schema 1. Its original primary node target is VEIL v0.4.0-r46. R3-r6 improves LAN/ZeroTier route selection and preserves node-controlled Live SA freshness. Newer node features may require the standalone WebUI or other compatible clients; the plugin does not automatically expose every newer VEIL service or setting.
+
+#### Hardware, availability and development status
+
+VEIL targets Raspberry Pi OS aarch64 with supported SDR hardware, antennas and optional accessories. Development has used RTL-SDR-class receivers including the Nooelec NESDR Nano 3. Some services require separately installed third-party decoders or dedicated hardware. Actual reception and performance depend on the antenna, receiver, RF environment and available computing resources.
+
+The [XTAK VEIL GitHub repository](https://github.com/5lyf0x/XTAK-VEIL) provides the separately distributed node software. At the time of this update its README identifies v0.4.0-r32 as the public beta target; newer development through r94 may not yet be published there. The service catalog above intentionally distinguishes the wider VEIL development platform from the currently downloadable Android plugin and older public node beta. Field testing and cross-version compatibility remain ongoing.
+
 
 ## Building
 
