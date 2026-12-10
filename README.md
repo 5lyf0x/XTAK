@@ -4,7 +4,17 @@ XTAK is an ATAK 5.5-based Android tactical mapping implementation focused on dec
 
 This repository contains public XTAK Core source packages, compiled APKs, and companion plugin downloads. Core and plugin versions are tracked separately.
 
-## Current Public Release
+<!-- XTAK-REPOSITORY-BUILD-BEGIN -->
+## Current Repository Build
+
+**XTAK 5.5.1.8-c1 - MeshHost r2c6** (versionCode 1)
+
+- [Signed APK](./XTAK-C1-MeshHost-r2c6-civ-release.apk) ([SHA-256](./XTAK-C1-MeshHost-r2c6-civ-release.apk.sha256))
+- [Public source ZIP](./XTAK-5.5.1.8-c1-MeshHost-r2c6-public-source.zip) ([SHA-256](./XTAK-5.5.1.8-c1-MeshHost-r2c6-public-source.zip.sha256))
+
+These files are distributed directly through the main branch, not as a new GitHub Release. The APK retains the established signing identity and has a recorded passing plugin ABI gate. Device and cross-app validation remain separate. The previous tagged release below is retained for historical reference; later plugin development candidates are not automatically bundled in Core.
+<!-- XTAK-REPOSITORY-BUILD-END -->
+## Previous Tagged Public Release
 
 **XTAK 5.5.1.8**
 
@@ -12,7 +22,7 @@ This repository contains public XTAK Core source packages, compiled APKs, and co
 - Public source package: [XTAK-5.5-public-release-source.zip](./XTAK-5.5-public-release-source.zip)
 - Release tag: [v5.5.1.8](https://github.com/5lyf0x/XTAK/releases/tag/v5.5.1.8)
 
-> **Development update (December 2026):** The public Core APK and corresponding source archive above remain the existing September release. Subsequent Core patches and companion plugin development are described below. These changes are not all included in the currently published APK. A matching, audited Core source archive and newly verified signed APK must be published together before the public download version is advanced.
+> **Development update (December 2026):** The repository build above is the newer Core snapshot. Companion plugin candidates described below have separate compatibility and validation requirements.
 
 ## About XTAK
 
@@ -44,7 +54,7 @@ The C1 MeshHost patch series extends the existing native XTAK interface and prov
 - Explicit provider capability negotiation and strict validation of supported attachment requests.
 - Reduced duplicate success notifications when messages are queued; failure and uncertain-outcome warnings retained.
 
-The latest documented Core patch candidate is **C1 MeshHost r2c6**, retaining application version 5.5.1.8-c1. Its source checks do not establish a successfully built public APK. The full Android build, signing, plugin ABI gates, and device compatibility must be verified on the build workstation. Core does not itself implement the separate Mesh network transport or the complete attachment-transfer engine.
+The published repository build is **C1 MeshHost r2c6**, retaining application version 5.5.1.8-c1. The workstation build record, signing identity, APK hash and recorded plugin ABI gate were checked during publishing. Device compatibility remains subject to field validation. Core does not itself implement the separate Mesh network transport or the complete attachment-transfer engine.
 
 ### Location Input Manager and GNSS
 
@@ -92,15 +102,15 @@ The wider XTAK ecosystem includes [TAK Map](https://github.com/5lyf0x/tak-map), 
 
 ## Downloads
 
-The recommended way to obtain the compiled application is from the GitHub **Releases** page:
+Download the current repository build from the links above. Older tagged builds remain available from the GitHub **Releases** page:
 
 [Download XTAK releases](https://github.com/5lyf0x/XTAK/releases)
 
-The currently published Core release APK is:
+The previous tagged Core release APK is:
 
 `XTAK-5.5.1.8-c1-civ-release.apk`
 
-For integrity verification, the SHA-256 digest of the current APK is:
+For integrity verification, the SHA-256 digest of that previous tagged APK is:
 
 ```text
 c99cce516da0e847314647332b89f639752b32102a90649b67bc6d7530c1feca
@@ -108,7 +118,7 @@ c99cce516da0e847314647332b89f639752b32102a90649b67bc6d7530c1feca
 
 ## Source Code
 
-The corresponding public source package is included in this repository:
+The previous tagged release source package is also retained in this repository:
 
 `XTAK-5.5-public-release-source.zip`
 
@@ -165,13 +175,13 @@ Install the release APK on a compatible Android device using your preferred Andr
 For ADB installation:
 
 ```powershell
-adb install XTAK-5.5.1.8-c1-civ-release.apk
+adb install XTAK-C1-MeshHost-r2c6-civ-release.apk
 ```
 
 For an upgrade over an already installed compatible build:
 
 ```powershell
-adb install -r XTAK-5.5.1.8-c1-civ-release.apk
+adb install -r XTAK-C1-MeshHost-r2c6-civ-release.apk
 ```
 
 Android signing compatibility still applies. In-place upgrades require a compatible signing identity; preserve the existing signing lineage and back up important application data. A signing mismatch is not a reason to uninstall an existing installation without first considering data loss and plugin compatibility.

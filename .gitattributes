@@ -1,0 +1,2 @@
+XTAK-5.5.1.8-c1-MeshHost-r2c6-public-source.zip filter=lfs diff=lfs merge=lfs -text
+XTAK-C1-MeshHost-r2c6-civ-release.apk filter=lfs diff=lfs merge=lfs -text
