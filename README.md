@@ -9,8 +9,8 @@ This repository contains public XTAK Core source packages, compiled APKs, and co
 
 **XTAK 5.5.1.8-c1 - MeshHost r2c6** (versionCode 1)
 
-- [Signed APK](./XTAK-C1-MeshHost-r2c6-civ-release.apk) ([SHA-256](./XTAK-C1-MeshHost-r2c6-civ-release.apk.sha256))
-- [Public source ZIP](./XTAK-5.5.1.8-c1-MeshHost-r2c6-public-source.zip) ([SHA-256](./XTAK-5.5.1.8-c1-MeshHost-r2c6-public-source.zip.sha256))
+- [Signed APK](./XTAK-C1-r2c6-civ-release.apk) ([SHA-256](./XTAK-C1-r2c6-civ-release.apk.sha256))
+- [Public source ZIP](./XTAK-5.5.1.8-c1-r2c6-public-source.zip) ([SHA-256](./XTAK-5.5.1.8-c1-r2c6-public-source.zip.sha256))
 
 These files are distributed directly through the main branch, not as a new GitHub Release. The APK retains the established signing identity and has a recorded passing plugin ABI gate. Device and cross-app validation remain separate. The previous tagged release below is retained for historical reference; later plugin development candidates are not automatically bundled in Core.
 <!-- XTAK-REPOSITORY-BUILD-END -->
@@ -144,15 +144,33 @@ XTAK ADS-B brings aircraft tracking data into XTAK. It is intended to receive an
 
 ### XTAK Voice
 
-[XTAK-Voice-0.1.0-r1.6.3.4.apk](./XTAK-Voice-0.1.0-r1.6.3.4.apk)
+[XTAK-Voice-0.1.0-r1-r6-r3-r7-civRelease.apk](./XTAK-Voice-0.1.0-r1-r6-r3-r7-civRelease.apk)
 
-XTAK Voice adds voice-communications capability to XTAK. It is primarily geared toward Token Mesh transport for decentralized and resilient field voice communications, while also supporting—and continuing to expand—compatibility with TAK Voice workflows. Development is ongoing around transport, audio handling, controls, and interoperability. The repository's newer Voice APK was uploaded for VEIL beta testing; compatibility depends on matching host and peer versions.
+XTAK Voice adds voice-communications capability to XTAK. It is primarily geared toward Token Mesh transport for decentralized and resilient field voice communications, while also supporting—and continuing to expand—compatibility with TAK Voice workflows. Development is ongoing around transport, audio handling, controls, and interoperability. Compatibility depends on matching host and peer versions.
 
 ### XTAK WRAITH
 
 [XTAK-WRAITH-0.2.0-r3-civRelease.apk](./XTAK-WRAITH-0.2.0-r3-civRelease.apk)
 
 XTAK WRAITH is a wireless Remote ID detection and tracking plugin for unmanned aircraft. It scans supported Bluetooth and Wi-Fi Remote ID broadcasts, extracts available aircraft information, and plots detected UAVs in XTAK for local situational awareness.
+
+### XTAK VEIL
+
+[**XTAK-VEIL-Plugin-0.3.0-r6-release.apk**](./XTAK-VEIL-Plugin-0.3.0-r6-release.apk)
+
+The XTAK VEIL plugin connects XTAK directly to compatible XTAK VEIL radio and sensor nodes, bringing live receiver observations, node monitoring, and authorized receiver controls into the Android mapping environment.
+
+- **Node discovery and connectivity:** Discover and save nodes by persistent Node ID, connect manually, and retain LAN and ZeroTier management endpoints. The most recently successful route is preferred, with other known routes available as fallbacks.
+- **Live situational awareness:** Display supported ADS-B aircraft, AIS vessels, APRS stations, and Remote ID observations as native XTAK map items. Deterministic identifiers help avoid duplicate plugin and raw-CoT tracks. Civil CoT symbols, structured sensor metadata, and node-authoritative live/stale/expiry states are supported.
+- **Node management:** Authenticated node health, antenna band assignment, receiver services, listening presets, service groups, and favorites.
+- **Received messages:** Threaded message browsing, structured text, weather and activity views, APRS weather information, and Go to Map for supported observations.
+- **Spectrum analyzer:** A full-screen FFT and waterfall workspace with configurable analyzer controls, detected peaks, signal selection and supported audio monitoring. Spectrum data and SDR operation remain node-owned.
+- **Direct audio monitoring:** Listen to supported running analog or P25 presets exposed by the node, with local playback independent of preset start/stop controls.
+- **RF-to-Mesh audio bridge:** Control and monitor the node's advertised receive-audio forwarding capability for compatible voice clients. Direct monitoring and bridging are independent; the node owns audio encoding and transport.
+
+**Current plugin:** 0.3.0-r6 (versionCode 26). Targets XTAK / ATAK-CIV 5.5.1.8 with compatible VEIL API 1.x and Event Schema 1; the package's primary node target is VEIL v0.4.0-r46. Features depend on the connected node's advertised capabilities, configured receivers, and compatible voice clients.
+
+R3-r6 improves LAN/ZeroTier route selection and preserves node-controlled Live SA freshness. The plugin does not require a centralized TAK Server for direct node connectivity. It is receive-only for radio observations and messages; it provides no radio message compose, reply, or transmit path. This Android APK is separate from the VEIL node/server software. Compatibility with newer node firmware and all device-side functions remains subject to testing.
 
 ## Building
 
@@ -175,13 +193,13 @@ Install the release APK on a compatible Android device using your preferred Andr
 For ADB installation:
 
 ```powershell
-adb install XTAK-C1-MeshHost-r2c6-civ-release.apk
+adb install XTAK-C1-r2c6-civ-release.apk
 ```
 
 For an upgrade over an already installed compatible build:
 
 ```powershell
-adb install -r XTAK-C1-MeshHost-r2c6-civ-release.apk
+adb install -r XTAK-C1-r2c6-civ-release.apk
 ```
 
 Android signing compatibility still applies. In-place upgrades require a compatible signing identity; preserve the existing signing lineage and back up important application data. A signing mismatch is not a reason to uninstall an existing installation without first considering data loss and plugin compatibility.
